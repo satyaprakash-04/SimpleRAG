@@ -11,6 +11,15 @@ class ConversationRepository:
     def __init__(self, db):
         self.db = db
 
+    def create_chat_session(self, title: str = ''):
+        conversation = ConversationModel(
+            title=title,
+        )
+        self.db.add(conversation)
+        self.db.commit()
+        self.db.refresh(conversation)
+        return conversation
+
     def get_by_session_id(
         self,
         session_id: UUID,

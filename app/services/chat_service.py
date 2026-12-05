@@ -1,4 +1,7 @@
 from langchain_core.messages import HumanMessage, AIMessage
+from app.repositories.conversation_repository import ConversationRepository
+from app.repositories.vector_repository import VectorRepository
+from .rag_service import RAGService
 
 
 class ChatService:
@@ -8,9 +11,9 @@ class ChatService:
         vector_repository,
         rag_service,
     ):
-        self.conversation_repository = conversation_repository
-        self.vector_repository = vector_repository
-        self.rag_service = rag_service
+        self.conversation_repository: ConversationRepository = conversation_repository
+        self.vector_repository: VectorRepository = vector_repository
+        self.rag_service: RAGService = rag_service
 
     async def stream_chat(
         self,

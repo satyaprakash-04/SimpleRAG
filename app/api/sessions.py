@@ -21,10 +21,11 @@ def create_session(db: Session = Depends(get_db)):
 
     repository = ConversationRepository(db)
 
-    conversation = repository.create_session()
+    conversation = repository.create_chat_session()
 
     return {
         "session_id": str(conversation.session_id),
+        "title": conversation.title or 'no title',
         "message": "Conversation created successfully",
     }
 
@@ -37,7 +38,7 @@ def get_messages(
     repository = ConversationRepository(db)
 
     try:
-        conversation = repository.get_or_create(session_id)
+        conversation = repository.get_recent_messages(session_id)
     except ValueError:
         raise HTTPException(
             status_code=404,

@@ -54,6 +54,3 @@ class ETLPipeline:
                 extension=prepared_dict['extension'],
                 chunks=transformed_page_chunk
             )
-
-
-

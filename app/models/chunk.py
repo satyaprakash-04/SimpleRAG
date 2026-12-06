@@ -7,6 +7,7 @@ from sqlalchemy import DateTime, ForeignKey, Integer, JSON, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.connector import Base
+from app.config.settings import EMBEDDING_DIMENSION
 
 
 @dataclass
@@ -22,7 +23,7 @@ class DocumentChunk:
     embedding: list[float] | None = None
 
 
-EMBEDDING_DIMENSION = 384
+EMBEDDING_DIMENSION = int(EMBEDDING_DIMENSION)
 
 
 class DocumentChunkModel(Base):

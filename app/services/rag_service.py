@@ -5,6 +5,8 @@ from langchain_core.prompts import (
 )
 from langchain_ollama import ChatOllama
 
+from app.config.settings import MODEL_TEMPERATURE
+
 
 class RAGService:
     def __init__(
@@ -18,7 +20,7 @@ class RAGService:
 
         self.llm = ChatOllama(
             model=model_name,
-            temperature=0,
+            temperature=MODEL_TEMPERATURE,
             num_ctx=4096,
             num_predict=512,
         )

@@ -8,6 +8,7 @@ from ETL.transform.chunker import RecursiveChunker
 from ETL.transform.cleaner import TextCleaner
 from ETL.transform.transformer import DocumentTransformer
 from app.clients.sentense_transformer_client import SentenceTransformerClient
+from app.config.settings import SENTENCE_TRANSFORMER_MODEL
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -22,7 +23,7 @@ transformer = DocumentTransformer(
     chunker=chunker,
 )
 embedding_client = SentenceTransformerClient(
-    model_name='all-MiniLM-L6-v2'
+    model_name=SENTENCE_TRANSFORMER_MODEL
 )
 embeder = DocumentEmbedder(
     embedding_client=embedding_client

@@ -52,6 +52,7 @@ class PostgresLoader(BaseLoader):
             session.commit()
             return document
         except Exception as e:
+            raise
             session.rollback()
             print('error', e)
         finally:

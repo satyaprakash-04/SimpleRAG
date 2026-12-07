@@ -38,16 +38,12 @@ def get_messages(
     repository = ConversationRepository(db)
 
     try:
-        conversation = repository.get_recent_messages(session_id)
+        messages = repository.get_recent_messages(session_id)
     except ValueError:
         raise HTTPException(
             status_code=404,
             detail="Conversation not found",
         )
-
-    messages = repository.get_conversation_messages(
-        conversation.id
-    )
 
     return {
         "session_id": str(session_id),
